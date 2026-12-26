@@ -1,0 +1,640 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.hubspot.name",
+  "accessibility": "@l10n:page.access",
+  "emptyState": "@l10n:page.empty",
+  "errorState": "@l10n:page.error",
+  "state": {
+    "resource": "",
+    "pipeline": "",
+    "owner": "",
+    "stage": "",
+    "start": "",
+    "end": "",
+    "page": "1",
+    "deal": ""
+  },
+  "actions": [
+    {
+      "id": "pipelines",
+      "operation": "pipelines",
+      "name": "@l10n:page.pipelines",
+      "input": {
+        "resource": "$state.resource"
+      }
+    },
+    {
+      "id": "stages",
+      "operation": "stages",
+      "name": "@l10n:page.stages",
+      "input": {
+        "resource": "$state.resource",
+        "pipeline": "$state.pipeline"
+      }
+    },
+    {
+      "id": "deals",
+      "operation": "deals",
+      "name": "@l10n:page.deals",
+      "input": {
+        "resource": "$state.resource",
+        "pipeline": "$state.pipeline",
+        "owner": "$state.owner",
+        "stage": "$state.stage",
+        "start": "$state.start",
+        "end": "$state.end",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "contacts",
+      "operation": "contacts",
+      "name": "@l10n:page.contacts",
+      "input": {
+        "resource": "$state.resource",
+        "pipeline": "$state.pipeline",
+        "deal": "$state.deal",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "activities",
+      "operation": "activities",
+      "name": "@l10n:page.activities",
+      "input": {
+        "resource": "$state.resource",
+        "pipeline": "$state.pipeline",
+        "deal": "$state.deal"
+      }
+    },
+    {
+      "id": "tasks",
+      "operation": "tasks",
+      "name": "@l10n:page.tasks",
+      "input": {
+        "resource": "$state.resource",
+        "pipeline": "$state.pipeline",
+        "deal": "$state.deal",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "followup",
+      "operation": "followup",
+      "name": "@l10n:page.followup",
+      "input": {
+        "resource": "$state.resource",
+        "pipeline": "$state.pipeline",
+        "owner": "$state.owner",
+        "stage": "$state.stage",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "due",
+      "operation": "due",
+      "name": "@l10n:page.due",
+      "input": {
+        "resource": "$state.resource"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:page.binding"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.intro"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.safety"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.counterHint"
+    },
+    {
+      "type": "result",
+      "action": "due",
+      "itemsKey": "items",
+      "title": "@l10n:page.rows.due",
+      "fields": [
+        "count"
+      ],
+      "columns": {
+        "count": {
+          "label": "@l10n:page.count"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "due",
+      "itemsKey": "summary",
+      "title": "@l10n:page.receipt",
+      "fields": [
+        "source",
+        "resource",
+        "status",
+        "asOf",
+        "page"
+      ],
+      "columns": {
+        "source": {
+          "label": "@l10n:page.source"
+        },
+        "resource": {
+          "label": "@l10n:page.resource"
+        },
+        "status": {
+          "label": "@l10n:page.status"
+        },
+        "asOf": {
+          "label": "@l10n:page.asOf",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "page": {
+          "label": "@l10n:page.current"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "pipelines",
+      "itemsKey": "items",
+      "title": "@l10n:page.rows.pipelines",
+      "fields": [
+        "title",
+        "id"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.title"
+        },
+        "id": {
+          "label": "@l10n:page.pipeline"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "pipelines",
+      "itemsKey": "summary",
+      "title": "@l10n:page.receipt",
+      "fields": [
+        "source",
+        "resource",
+        "status",
+        "asOf",
+        "page"
+      ],
+      "columns": {
+        "source": {
+          "label": "@l10n:page.source"
+        },
+        "resource": {
+          "label": "@l10n:page.resource"
+        },
+        "status": {
+          "label": "@l10n:page.status"
+        },
+        "asOf": {
+          "label": "@l10n:page.asOf",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "page": {
+          "label": "@l10n:page.current"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "stages",
+      "itemsKey": "items",
+      "title": "@l10n:page.rows.stages",
+      "fields": [
+        "title",
+        "id",
+        "pipeline"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.title"
+        },
+        "id": {
+          "label": "@l10n:page.stage"
+        },
+        "pipeline": {
+          "label": "@l10n:page.pipeline"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "stages",
+      "itemsKey": "summary",
+      "title": "@l10n:page.receipt",
+      "fields": [
+        "source",
+        "resource",
+        "status",
+        "asOf",
+        "page"
+      ],
+      "columns": {
+        "source": {
+          "label": "@l10n:page.source"
+        },
+        "resource": {
+          "label": "@l10n:page.resource"
+        },
+        "status": {
+          "label": "@l10n:page.status"
+        },
+        "asOf": {
+          "label": "@l10n:page.asOf",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "page": {
+          "label": "@l10n:page.current"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "deals",
+      "itemsKey": "items",
+      "title": "@l10n:page.rows.deals",
+      "fields": [
+        "title",
+        "id",
+        "stageTitle",
+        "stage",
+        "owner",
+        "close",
+        "updated",
+        "pipeline",
+        "url"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.title"
+        },
+        "id": {
+          "label": "@l10n:page.deal"
+        },
+        "stageTitle": {
+          "label": "@l10n:page.stageTitle"
+        },
+        "stage": {
+          "label": "@l10n:page.stage"
+        },
+        "owner": {
+          "label": "@l10n:page.owner"
+        },
+        "close": {
+          "label": "@l10n:page.close",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "updated": {
+          "label": "@l10n:page.updated",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "pipeline": {
+          "label": "@l10n:page.pipeline"
+        },
+        "url": {
+          "label": "@l10n:page.url"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "deals",
+      "itemsKey": "summary",
+      "title": "@l10n:page.receipt",
+      "fields": [
+        "source",
+        "resource",
+        "status",
+        "asOf",
+        "page",
+        "start",
+        "end",
+        "next"
+      ],
+      "columns": {
+        "source": {
+          "label": "@l10n:page.source"
+        },
+        "resource": {
+          "label": "@l10n:page.resource"
+        },
+        "status": {
+          "label": "@l10n:page.status"
+        },
+        "asOf": {
+          "label": "@l10n:page.asOf",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "page": {
+          "label": "@l10n:page.current"
+        },
+        "start": {
+          "label": "@l10n:page.start"
+        },
+        "end": {
+          "label": "@l10n:page.end"
+        },
+        "next": {
+          "label": "@l10n:page.next"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "followup",
+      "itemsKey": "items",
+      "title": "@l10n:page.rows.followup",
+      "fields": [
+        "title",
+        "id",
+        "followup",
+        "close",
+        "stageTitle",
+        "stage",
+        "owner",
+        "updated",
+        "pipeline",
+        "url"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.title"
+        },
+        "id": {
+          "label": "@l10n:page.deal"
+        },
+        "followup": {
+          "label": "@l10n:page.decision"
+        },
+        "close": {
+          "label": "@l10n:page.close",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "stageTitle": {
+          "label": "@l10n:page.stageTitle"
+        },
+        "stage": {
+          "label": "@l10n:page.stage"
+        },
+        "owner": {
+          "label": "@l10n:page.owner"
+        },
+        "updated": {
+          "label": "@l10n:page.updated",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "pipeline": {
+          "label": "@l10n:page.pipeline"
+        },
+        "url": {
+          "label": "@l10n:page.url"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "followup",
+      "itemsKey": "summary",
+      "title": "@l10n:page.receipt",
+      "fields": [
+        "source",
+        "resource",
+        "status",
+        "asOf",
+        "page",
+        "start",
+        "end",
+        "next"
+      ],
+      "columns": {
+        "source": {
+          "label": "@l10n:page.source"
+        },
+        "resource": {
+          "label": "@l10n:page.resource"
+        },
+        "status": {
+          "label": "@l10n:page.status"
+        },
+        "asOf": {
+          "label": "@l10n:page.asOf",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "page": {
+          "label": "@l10n:page.current"
+        },
+        "start": {
+          "label": "@l10n:page.start"
+        },
+        "end": {
+          "label": "@l10n:page.end"
+        },
+        "next": {
+          "label": "@l10n:page.next"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "contacts",
+      "itemsKey": "items",
+      "title": "@l10n:page.rows.contacts",
+      "fields": [
+        "title",
+        "id",
+        "url"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.title"
+        },
+        "id": {
+          "label": "@l10n:page.contact"
+        },
+        "url": {
+          "label": "@l10n:page.url"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "contacts",
+      "itemsKey": "summary",
+      "title": "@l10n:page.receipt",
+      "fields": [
+        "source",
+        "resource",
+        "status",
+        "asOf",
+        "page",
+        "next"
+      ],
+      "columns": {
+        "source": {
+          "label": "@l10n:page.source"
+        },
+        "resource": {
+          "label": "@l10n:page.resource"
+        },
+        "status": {
+          "label": "@l10n:page.status"
+        },
+        "asOf": {
+          "label": "@l10n:page.asOf",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "page": {
+          "label": "@l10n:page.current"
+        },
+        "next": {
+          "label": "@l10n:page.next"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "tasks",
+      "itemsKey": "items",
+      "title": "@l10n:page.rows.tasks",
+      "fields": [
+        "id",
+        "state",
+        "due",
+        "owner"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:page.task"
+        },
+        "state": {
+          "label": "@l10n:page.state"
+        },
+        "due": {
+          "label": "@l10n:page.deadline",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "owner": {
+          "label": "@l10n:page.owner"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "tasks",
+      "itemsKey": "summary",
+      "title": "@l10n:page.receipt",
+      "fields": [
+        "source",
+        "resource",
+        "status",
+        "asOf",
+        "page",
+        "next"
+      ],
+      "columns": {
+        "source": {
+          "label": "@l10n:page.source"
+        },
+        "resource": {
+          "label": "@l10n:page.resource"
+        },
+        "status": {
+          "label": "@l10n:page.status"
+        },
+        "asOf": {
+          "label": "@l10n:page.asOf",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "page": {
+          "label": "@l10n:page.current"
+        },
+        "next": {
+          "label": "@l10n:page.next"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "activities",
+      "itemsKey": "items",
+      "title": "@l10n:page.rows.activities",
+      "fields": [
+        "kind",
+        "at",
+        "id"
+      ],
+      "columns": {
+        "kind": {
+          "label": "@l10n:page.kind"
+        },
+        "at": {
+          "label": "@l10n:page.at",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "id": {
+          "label": "@l10n:page.activity"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "activities",
+      "itemsKey": "summary",
+      "title": "@l10n:page.receipt",
+      "fields": [
+        "source",
+        "resource",
+        "status",
+        "asOf",
+        "page"
+      ],
+      "columns": {
+        "source": {
+          "label": "@l10n:page.source"
+        },
+        "resource": {
+          "label": "@l10n:page.resource"
+        },
+        "status": {
+          "label": "@l10n:page.status"
+        },
+        "asOf": {
+          "label": "@l10n:page.asOf",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "page": {
+          "label": "@l10n:page.current"
+        }
+      }
+    }
+  ]
+}

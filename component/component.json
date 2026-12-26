@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "hubspot",
+  "name": "HubSpot",
+  "version": "1.0.0",
+  "minAidesVersion": "0.8.3",
+  "description": "Review HubSpot deals, follow-up gaps and tasks due in one portal.",
+  "license": "MIT",
+  "keywords": [
+    "HubSpot",
+    "CRM",
+    "pipeline",
+    "deals",
+    "follow-up",
+    "tasks",
+    "客户关系",
+    "销售管道",
+    "商机",
+    "跟进",
+    "到期任务"
+  ],
+  "connectors": [
+    {
+      "id": "hubspot",
+      "name": "HubSpot CRM",
+      "entry": "connector/hubspot.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "hubspot",
+      "name": "HubSpot deals and tasks",
+      "entry": "views/hubspot.json",
+      "requires": [
+        "connector:hubspot"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "hubspot",
+      "name": "HubSpot tasks due",
+      "entry": "widgets/hubspot.json",
+      "requires": [
+        "connector:hubspot"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "hubspot",
+      "name": "Review this week’s HubSpot follow-ups",
+      "description": "Find out how to review open deals expected to close this week in the HubSpot view. This guide cannot read CRM records.",
+      "entry": "skills/hubspot/SKILL.md",
+      "aliases": [
+        "HubSpot follow-up guide",
+        "HubSpot 跟进指南"
+      ],
+      "examples": [
+        "Which deals are expected to close this week and have no follow-up planned?",
+        "找出本周预计成交、还没安排下一次跟进的商机。"
+      ]
+    }
+  ]
+}

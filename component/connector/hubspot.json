@@ -1,0 +1,1763 @@
+{
+  "connections": [
+    {
+      "id": "hubspot",
+      "origin": "https://mcp.hubspot.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "portal",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "pipelines",
+      "name": "List sales pipelines",
+      "aliases": [
+        "查看销售管道"
+      ],
+      "description": "Show available pipeline names and IDs in the selected portal.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19,
+            "format": "resource"
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "HubSpot"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19,
+            "format": "resource"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "unknown"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "start": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "end": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1025
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "HubSpot"
+                  ]
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19,
+                  "format": "resource"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "unknown"
+                  ]
+                },
+                "asOf": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                }
+              },
+              "required": [
+                "source",
+                "resource",
+                "status",
+                "asOf",
+                "page"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "resource",
+          "status",
+          "asOf",
+          "page",
+          "items",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "hubspot",
+      "resources": [
+        "portal"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "hubspot"
+        }
+      }
+    },
+    {
+      "id": "stages",
+      "name": "List pipeline stages",
+      "aliases": [
+        "查看管道阶段"
+      ],
+      "description": "Show the selected pipeline’s current stage names and IDs.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19,
+            "format": "resource"
+          },
+          "pipeline": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "resource",
+          "pipeline"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "HubSpot"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19,
+            "format": "resource"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "unknown"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "start": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "end": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1025
+                },
+                "pipeline": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "pipeline"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "HubSpot"
+                  ]
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19,
+                  "format": "resource"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "unknown"
+                  ]
+                },
+                "asOf": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                }
+              },
+              "required": [
+                "source",
+                "resource",
+                "status",
+                "asOf",
+                "page"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "resource",
+          "status",
+          "asOf",
+          "page",
+          "items",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "hubspot",
+      "resources": [
+        "portal"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "hubspot"
+        }
+      }
+    },
+    {
+      "id": "deals",
+      "name": "Filter deals",
+      "aliases": [
+        "筛选商机"
+      ],
+      "description": "Filter visible deals by pipeline, owner ID, stage and inclusive UTC close dates.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19,
+            "format": "resource"
+          },
+          "pipeline": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 19
+          },
+          "stage": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 64
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "start": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "end": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          }
+        },
+        "required": [
+          "resource",
+          "pipeline"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "HubSpot"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19,
+            "format": "resource"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "unknown"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "start": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "end": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1025
+                },
+                "pipeline": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "stage": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "stageTitle": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "owner": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "close": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "pipeline",
+                "stage",
+                "stageTitle",
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 20
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "HubSpot"
+                  ]
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19,
+                  "format": "resource"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "unknown"
+                  ]
+                },
+                "asOf": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                }
+              },
+              "required": [
+                "source",
+                "resource",
+                "status",
+                "asOf",
+                "page"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "resource",
+          "status",
+          "asOf",
+          "page",
+          "items",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "hubspot",
+      "resources": [
+        "portal"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "hubspot"
+        }
+      }
+    },
+    {
+      "id": "contacts",
+      "name": "Show associated contacts",
+      "aliases": [
+        "查看关联联系人"
+      ],
+      "description": "Show visible contact names and IDs for one deal. No email addresses or phone numbers.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19,
+            "format": "resource"
+          },
+          "pipeline": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "deal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "required": [
+          "resource",
+          "pipeline",
+          "deal"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "HubSpot"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19,
+            "format": "resource"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "unknown"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "start": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "end": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1025
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 20
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "HubSpot"
+                  ]
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19,
+                  "format": "resource"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "unknown"
+                  ]
+                },
+                "asOf": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                }
+              },
+              "required": [
+                "source",
+                "resource",
+                "status",
+                "asOf",
+                "page"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "resource",
+          "status",
+          "asOf",
+          "page",
+          "items",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "hubspot",
+      "resources": [
+        "portal"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "hubspot"
+        }
+      }
+    },
+    {
+      "id": "activities",
+      "name": "Show recent activity",
+      "aliases": [
+        "查看近期活动"
+      ],
+      "description": "Show up to 12 visible activity types and timestamps without message bodies.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19,
+            "format": "resource"
+          },
+          "pipeline": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "deal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          }
+        },
+        "required": [
+          "resource",
+          "pipeline",
+          "deal"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "HubSpot"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19,
+            "format": "resource"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "unknown"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "start": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "end": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "calls",
+                    "emails",
+                    "meetings",
+                    "notes"
+                  ]
+                },
+                "at": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "at"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 12
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "HubSpot"
+                  ]
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19,
+                  "format": "resource"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "unknown"
+                  ]
+                },
+                "asOf": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                }
+              },
+              "required": [
+                "source",
+                "resource",
+                "status",
+                "asOf",
+                "page"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "resource",
+          "status",
+          "asOf",
+          "page",
+          "items",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "hubspot",
+      "resources": [
+        "portal"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "hubspot"
+        }
+      }
+    },
+    {
+      "id": "tasks",
+      "name": "Show open tasks",
+      "aliases": [
+        "查看待跟进任务"
+      ],
+      "description": "Show open task IDs, due dates, status and owner IDs for one deal.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19,
+            "format": "resource"
+          },
+          "pipeline": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "deal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "required": [
+          "resource",
+          "pipeline",
+          "deal"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "HubSpot"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19,
+            "format": "resource"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "unknown"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "start": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "end": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "owner": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                }
+              },
+              "required": [
+                "id",
+                "state"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 20
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "HubSpot"
+                  ]
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19,
+                  "format": "resource"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "unknown"
+                  ]
+                },
+                "asOf": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                }
+              },
+              "required": [
+                "source",
+                "resource",
+                "status",
+                "asOf",
+                "page"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "resource",
+          "status",
+          "asOf",
+          "page",
+          "items",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "hubspot",
+      "resources": [
+        "portal"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "hubspot"
+        }
+      }
+    },
+    {
+      "id": "followup",
+      "name": "Review this week’s deals",
+      "aliases": [
+        "检查本周待跟进商机"
+      ],
+      "description": "Check deals expected to close this UTC week. Missing activity or task access leaves the result unknown. No changes are made.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19,
+            "format": "resource"
+          },
+          "pipeline": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 19
+          },
+          "stage": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 64
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "required": [
+          "resource",
+          "pipeline"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "HubSpot"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19,
+            "format": "resource"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "unknown"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "start": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "end": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1025
+                },
+                "pipeline": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "stage": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "stageTitle": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "owner": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "close": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "followup": {
+                  "type": "string",
+                  "enum": [
+                    "review",
+                    "unknown"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "pipeline",
+                "stage",
+                "stageTitle",
+                "url",
+                "followup"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 4
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "HubSpot"
+                  ]
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19,
+                  "format": "resource"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "unknown"
+                  ]
+                },
+                "asOf": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                }
+              },
+              "required": [
+                "source",
+                "resource",
+                "status",
+                "asOf",
+                "page"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "resource",
+          "status",
+          "asOf",
+          "page",
+          "items",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "hubspot",
+      "resources": [
+        "portal"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "hubspot"
+        }
+      }
+    },
+    {
+      "id": "due",
+      "name": "Count tasks due",
+      "aliases": [
+        "统计到期任务"
+      ],
+      "description": "Count up to 100 visible pending tasks due by now. Widgets only show the last minute’s foreground result.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19,
+            "format": "resource"
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "HubSpot"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19,
+            "format": "resource"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "unknown",
+              "login"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "start": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "end": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "count"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "HubSpot"
+                  ]
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19,
+                  "format": "resource"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "unknown",
+                    "login"
+                  ]
+                },
+                "asOf": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "next": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                }
+              },
+              "required": [
+                "source",
+                "resource",
+                "status",
+                "asOf",
+                "page"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "resource",
+          "status",
+          "asOf",
+          "page",
+          "items",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "hubspot",
+      "resources": [
+        "portal"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "hubspot"
+        }
+      }
+    }
+  ]
+}
