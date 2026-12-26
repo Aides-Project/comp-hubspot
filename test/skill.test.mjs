@@ -29,8 +29,12 @@ test('Offline HubSpot guide has no tool grants, payload references or live links
       else assert.match(label, /\p{Script=Han}/u)
     }
     assert.ok(skill.examples.includes(body.match(/^> (.+)$/m)[1]))
-    for (const key of ['view.hubspot.name','page.next','page.pipelines','page.followup','page.activities','page.tasks']) {
-      assert.ok(body.includes('**' + dict[key] + '**'), language + ' ' + key)
+    // The native panel supplies its own buttons. The package localizes the view title.
+    const buttons = language === 'en'
+      ? ['Load pipelines','Choose stage','Review follow-up this week','Next','Recent activity','Open tasks']
+      : ['读取销售管道','选择阶段','查看本周跟进建议','下一页','最近活动','待跟进任务']
+    for (const title of [dict['view.hubspot.name'], ...buttons]) {
+      assert.ok(body.includes('**' + title + '**'), language + ' ' + title)
     }
   }
 })
