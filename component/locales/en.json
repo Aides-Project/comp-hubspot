@@ -30,7 +30,7 @@
   "page.end": "Close date through (UTC)",
   "page.error": "Check the portal ID and permissions, then reconnect. Ask an administrator to verify sign-in and tool approval. If offline or rate limited, wait and retry.",
   "page.followup": "Check this week’s follow-ups",
-  "page.intro": "Choose a portal and a pipeline in the HubSpot panel. Select a deal to check its contacts, recent activity or open tasks. If the panel is missing, update Aides.",
+  "page.intro": "Choose the portal in Area Settings. Load and select a pipeline in the HubSpot panel, then select a deal to check its contacts, recent activity or open tasks. If the panel is missing, update Aides.",
   "page.kind": "Activity type",
   "page.next": "Next page",
   "page.owner": "Owner ID",
