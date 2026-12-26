@@ -6,7 +6,7 @@
 
 在成交前找出可能需要跟进的商机。原生页面一次查看一个 HubSpot 门户中的商机、关联联系人、近期活动和待办任务。组件不会创建任务或发送消息。
 
-本地安装包尚无真实服务注册。管理员核对连接资格期间，仍可使用技能了解操作步骤。
+正式服务注册尚未完成。管理员核对连接资格期间，仍可使用技能了解操作步骤。
 
 ## 功能 {#features}
 
@@ -46,7 +46,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[工作流固定工具](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26)中 cli/index.mts 的绝对路径。按[英文开发步骤](README.md#development)验证，并使用经审核的候选工具重跑和检查服务组协商。配套工具公开并获准前保留四处固定引用。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)运行检查。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
 
 隔离验证前参阅[授权与验证](CONNECTION.md)。本地 ZIP 不授予服务权限，也不代表已发布。
 

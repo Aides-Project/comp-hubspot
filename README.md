@@ -6,7 +6,7 @@
 
 Review deals that may need a follow-up before they close. The native page uses one HubSpot portal at a time. It can show the deal, related contacts, recent activity and open tasks without creating a task or sending a message.
 
-This local package has no live registration. You can use the Skill as a guide while your administrator checks whether a reviewed connection is available.
+Live registration is still pending. You can use the Skill as a guide while your administrator checks whether a reviewed connection is available.
 
 ## Features
 
@@ -46,7 +46,7 @@ Disable a query or remove a portal in the Area to stop local use. Disconnect the
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in [the pinned tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26). Repeat with the reviewed candidate tools for service group negotiation. Keep the four workflow references pinned until compatible tools are publicly approved.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
 
 ~~~sh
 node --test test/*.test.mjs

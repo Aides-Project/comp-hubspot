@@ -16,4 +16,4 @@
 
 ### Upgrade
 
-- For the first installation use Aides 0.8.3 or later on both ends with service group support. Existing HubSpot access is not imported. Select a portal and enable only the queries you need.
+- For the first installation check service group support on both ends. Existing HubSpot access is not imported. Select a portal and enable only the queries you need.
