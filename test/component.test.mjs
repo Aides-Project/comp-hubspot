@@ -79,3 +79,29 @@ for (const op of connector.operations) {
     }
   })
 }
+
+test('Accepted receipts match the native UTC week, page number and coverage summary', () => {
+  const day = 86400000
+  const isoDate = time => new Date(time).toISOString().slice(0, 10)
+  const decisions = new Set()
+  for (const {operation, input, expect, output} of fixtures) {
+    if (!output || expect !== 'accept') continue
+    const {items, summary, ...meta} = output
+    assert.deepEqual(summary, [meta])
+    assert.equal(meta.page, input.page ?? 1)
+    assert.equal(meta.resource, input.resource)
+    if (meta.page > 1 || meta.next) assert.equal(meta.status, 'partial')
+    if (operation !== 'followup') continue
+    const utc = new Date(meta.asOf)
+    const monday = utc.getTime() - ((utc.getUTCDay() + 6) % 7) * day
+    assert.equal(meta.start, isoDate(monday))
+    assert.equal(meta.end, isoDate(monday + 6 * day))
+    for (const item of items) {
+      const close = isoDate(item.close)
+      assert.ok(meta.start <= close && close <= meta.end)
+      if (item.followup === 'unknown') assert.equal(meta.status, 'partial')
+      decisions.add(item.followup)
+    }
+  }
+  assert.deepEqual(decisions, new Set(['review','unknown']))
+})

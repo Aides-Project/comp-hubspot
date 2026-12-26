@@ -915,7 +915,8 @@
           "stage": "trial-X",
           "stageTitle": "Trial",
           "url": "https://app.hubspot.com/contacts/12345/record/0-3/44",
-          "followup": "review"
+          "followup": "review",
+          "close": "2026-12-25T18:00:00Z"
         }
       ],
       "summary": [
@@ -924,9 +925,13 @@
           "source": "HubSpot",
           "asOf": "2026-12-25T15:00:00Z",
           "page": 1,
-          "status": "ok"
+          "status": "ok",
+          "start": "2026-12-21",
+          "end": "2026-12-27"
         }
-      ]
+      ],
+      "start": "2026-12-21",
+      "end": "2026-12-27"
     }
   },
   {
@@ -2465,9 +2470,13 @@
           "source": "HubSpot",
           "asOf": "2026-12-25T15:00:00Z",
           "page": 1,
-          "status": "unknown"
+          "status": "unknown",
+          "start": "2026-12-21",
+          "end": "2026-12-27"
         }
-      ]
+      ],
+      "start": "2026-12-21",
+      "end": "2026-12-27"
     }
   },
   {
@@ -2772,7 +2781,7 @@
       "source": "HubSpot",
       "asOf": "2026-12-25T15:00:00Z",
       "page": 5,
-      "status": "ok",
+      "status": "partial",
       "items": [
         {
           "id": "44",
@@ -2789,7 +2798,7 @@
           "source": "HubSpot",
           "asOf": "2026-12-25T15:00:00Z",
           "page": 5,
-          "status": "ok"
+          "status": "partial"
         }
       ]
     }
@@ -2923,7 +2932,7 @@
       "source": "HubSpot",
       "asOf": "2026-12-25T15:00:00Z",
       "page": 5,
-      "status": "ok",
+      "status": "partial",
       "items": [
         {
           "id": "44",
@@ -2932,7 +2941,8 @@
           "stage": "trial-X",
           "stageTitle": "Trial",
           "url": "https://app.hubspot.com/contacts/12345/record/0-3/44",
-          "followup": "review"
+          "followup": "review",
+          "close": "2026-12-25T18:00:00Z"
         }
       ],
       "summary": [
@@ -2941,9 +2951,13 @@
           "source": "HubSpot",
           "asOf": "2026-12-25T15:00:00Z",
           "page": 5,
-          "status": "ok"
+          "status": "partial",
+          "start": "2026-12-21",
+          "end": "2026-12-27"
         }
-      ]
+      ],
+      "start": "2026-12-21",
+      "end": "2026-12-27"
     }
   },
   {
@@ -3067,7 +3081,7 @@
       "source": "HubSpot",
       "asOf": "2026-12-25T15:00:00Z",
       "page": 5,
-      "status": "ok",
+      "status": "partial",
       "items": [
         {
           "id": "53",
@@ -3081,7 +3095,7 @@
           "source": "HubSpot",
           "asOf": "2026-12-25T15:00:00Z",
           "page": 5,
-          "status": "ok"
+          "status": "partial"
         }
       ]
     }
@@ -3204,7 +3218,7 @@
       "source": "HubSpot",
       "asOf": "2026-12-25T15:00:00Z",
       "page": 5,
-      "status": "ok",
+      "status": "partial",
       "items": [
         {
           "id": "73",
@@ -3217,7 +3231,7 @@
           "source": "HubSpot",
           "asOf": "2026-12-25T15:00:00Z",
           "page": 5,
-          "status": "ok"
+          "status": "partial"
         }
       ]
     }
@@ -3415,7 +3429,8 @@
           "stage": "trial-X",
           "stageTitle": "Trial",
           "url": "https://app.hubspot.com/contacts/12345/record/0-3/44",
-          "followup": "unknown"
+          "followup": "unknown",
+          "close": "2026-12-25T18:00:00Z"
         }
       ],
       "summary": [
@@ -3424,9 +3439,13 @@
           "source": "HubSpot",
           "asOf": "2026-12-25T15:00:00Z",
           "page": 1,
-          "status": "partial"
+          "status": "partial",
+          "start": "2026-12-21",
+          "end": "2026-12-27"
         }
-      ]
+      ],
+      "start": "2026-12-21",
+      "end": "2026-12-27"
     }
   },
   {
@@ -3723,6 +3742,39 @@
           "status": "ok"
         }
       ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "partial",
+      "items": [],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "partial",
+          "start": "2026-12-21",
+          "end": "2026-12-27",
+          "next": 2
+        }
+      ],
+      "start": "2026-12-21",
+      "end": "2026-12-27",
+      "next": 2
     }
   }
 ]
