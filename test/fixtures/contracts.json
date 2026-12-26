@@ -1,0 +1,3728 @@
+[
+  {
+    "connector": "hubspot",
+    "operation": "pipelines",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "pipelines",
+    "caller": "widget",
+    "expect": "deny",
+    "input": {
+      "resource": "12345"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "pipelines",
+    "caller": "agent",
+    "expect": "deny",
+    "input": {
+      "resource": "12345"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "pipelines",
+    "caller": "automation",
+    "expect": "deny",
+    "input": {
+      "resource": "12345"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "pipelines",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": ""
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "pipelines",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "tool": "manage_crm_objects"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "pipelines",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "custom",
+          "title": "Enterprise"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "pipelines",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "custom",
+          "title": "Enterprise",
+          "email": "private@example.invalid"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "stages",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "stages",
+    "caller": "widget",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "stages",
+    "caller": "agent",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "stages",
+    "caller": "automation",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "stages",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "",
+      "pipeline": "custom"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "stages",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "tool": "manage_crm_objects"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "stages",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "trial-X",
+          "title": "Trial",
+          "pipeline": "custom"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "stages",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "trial-X",
+          "title": "Trial",
+          "pipeline": "custom",
+          "email": "private@example.invalid"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "widget",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "agent",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "automation",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "",
+      "pipeline": "custom"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "tool": "manage_crm_objects"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "page": 6
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44",
+          "email": "private@example.invalid"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "widget",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "agent",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "automation",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "",
+      "pipeline": "custom",
+      "deal": "44"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44",
+      "tool": "manage_crm_objects"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44",
+      "page": 6
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "53",
+          "title": "Alex",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-1/53"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "53",
+          "title": "Alex",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-1/53",
+          "email": "private@example.invalid"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "activities",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "activities",
+    "caller": "widget",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "activities",
+    "caller": "agent",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "activities",
+    "caller": "automation",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "activities",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "",
+      "pipeline": "custom",
+      "deal": "44"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "activities",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44",
+      "tool": "manage_crm_objects"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "activities",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "63",
+          "kind": "calls",
+          "at": "2026-12-24T10:00:00Z"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "activities",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "63",
+          "kind": "calls",
+          "at": "2026-12-24T10:00:00Z",
+          "email": "private@example.invalid"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "widget",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "agent",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "automation",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "",
+      "pipeline": "custom",
+      "deal": "44"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44",
+      "tool": "manage_crm_objects"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44",
+      "page": 6
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "73",
+          "state": "NOT_STARTED"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "73",
+          "state": "NOT_STARTED",
+          "email": "private@example.invalid"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "widget",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "agent",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "automation",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "",
+      "pipeline": "custom"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "tool": "manage_crm_objects"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "page": 6
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44",
+          "followup": "review"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44",
+          "followup": "review",
+          "email": "private@example.invalid"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "widget",
+    "expect": "accept",
+    "input": {
+      "resource": "12345"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "agent",
+    "expect": "deny",
+    "input": {
+      "resource": "12345"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "automation",
+    "expect": "deny",
+    "input": {
+      "resource": "12345"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": ""
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "tool": "manage_crm_objects"
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "count": 4
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "count": 4,
+          "email": "private@example.invalid"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "pipelines",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "99999999999999999999"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "custom",
+          "title": "Enterprise"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "pipelines",
+    "caller": "view",
+    "expect": "deny",
+    "input": {},
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "custom",
+          "title": "Enterprise"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "pipelines",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "endpoint": "https://example.invalid"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "custom",
+          "title": "Enterprise"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "pipelines",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "Other CRM",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "custom",
+          "title": "Enterprise"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "pipelines",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "custom",
+          "title": "Enterprise"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok",
+          "customer": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "pipelines",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "unknown",
+      "items": [],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "unknown"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "stages",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "99999999999999999999",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "trial-X",
+          "title": "Trial",
+          "pipeline": "custom"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "stages",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "trial-X",
+          "title": "Trial",
+          "pipeline": "custom"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "stages",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "endpoint": "https://example.invalid"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "trial-X",
+          "title": "Trial",
+          "pipeline": "custom"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "stages",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "Other CRM",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "trial-X",
+          "title": "Trial",
+          "pipeline": "custom"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "stages",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "trial-X",
+          "title": "Trial",
+          "pipeline": "custom"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok",
+          "customer": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "stages",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "unknown",
+      "items": [],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "unknown"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "99999999999999999999",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "endpoint": "https://example.invalid"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "Other CRM",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok",
+          "customer": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "unknown",
+      "items": [],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "unknown"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "99999999999999999999",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "53",
+          "title": "Alex",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-1/53"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "53",
+          "title": "Alex",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-1/53"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44",
+      "endpoint": "https://example.invalid"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "53",
+          "title": "Alex",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-1/53"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "Other CRM",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "53",
+          "title": "Alex",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-1/53"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "53",
+          "title": "Alex",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-1/53"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok",
+          "customer": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "unknown",
+      "items": [],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "unknown"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "activities",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "99999999999999999999",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "63",
+          "kind": "calls",
+          "at": "2026-12-24T10:00:00Z"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "activities",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "63",
+          "kind": "calls",
+          "at": "2026-12-24T10:00:00Z"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "activities",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44",
+      "endpoint": "https://example.invalid"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "63",
+          "kind": "calls",
+          "at": "2026-12-24T10:00:00Z"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "activities",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "Other CRM",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "63",
+          "kind": "calls",
+          "at": "2026-12-24T10:00:00Z"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "activities",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "63",
+          "kind": "calls",
+          "at": "2026-12-24T10:00:00Z"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok",
+          "customer": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "activities",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "unknown",
+      "items": [],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "unknown"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "99999999999999999999",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "73",
+          "state": "NOT_STARTED"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "73",
+          "state": "NOT_STARTED"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44",
+      "endpoint": "https://example.invalid"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "73",
+          "state": "NOT_STARTED"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "Other CRM",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "73",
+          "state": "NOT_STARTED"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "73",
+          "state": "NOT_STARTED"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok",
+          "customer": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "unknown",
+      "items": [],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "unknown"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "99999999999999999999",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44",
+          "followup": "review"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44",
+          "followup": "review"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "endpoint": "https://example.invalid"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44",
+          "followup": "review"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "Other CRM",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44",
+          "followup": "review"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44",
+          "followup": "review"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok",
+          "customer": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "unknown",
+      "items": [],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "unknown"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "99999999999999999999"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "count": 4
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "view",
+    "expect": "deny",
+    "input": {},
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "count": 4
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "endpoint": "https://example.invalid"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "count": 4
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "Other CRM",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "count": 4
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "count": 4
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok",
+          "customer": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "unknown",
+      "items": [],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "unknown"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "page": 0
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "page": 6
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "page": 1.2
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "deals",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "page": 5
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 5,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 5,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "page": 0
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44",
+          "followup": "review"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "page": 6
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44",
+          "followup": "review"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "page": 1.2
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44",
+          "followup": "review"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "page": 5
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 5,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44",
+          "followup": "review"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 5,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44",
+      "page": 0
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "53",
+          "title": "Alex",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-1/53"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44",
+      "page": 6
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "53",
+          "title": "Alex",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-1/53"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44",
+      "page": 1.2
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "53",
+          "title": "Alex",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-1/53"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44",
+      "page": 5
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 5,
+      "status": "ok",
+      "items": [
+        {
+          "id": "53",
+          "title": "Alex",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-1/53"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 5,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44",
+      "page": 0
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "73",
+          "state": "NOT_STARTED"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44",
+      "page": 6
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "73",
+          "state": "NOT_STARTED"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44",
+      "page": 1.2
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "73",
+          "state": "NOT_STARTED"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44",
+      "page": 5
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 5,
+      "status": "ok",
+      "items": [
+        {
+          "id": "73",
+          "state": "NOT_STARTED"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 5,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "tasks",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "73",
+          "state": "NOT_STARTED"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "contacts",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "53",
+          "title": "Alex",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-1/53"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "activities",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "63",
+          "kind": "calls",
+          "at": "2026-12-24T10:00:00Z"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "activities",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom",
+      "deal": "44"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "63",
+          "kind": "calls",
+          "at": "2026-12-24T10:00:00Z",
+          "body": "hidden"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "deny",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44",
+          "followup": "send"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "followup",
+    "caller": "view",
+    "expect": "accept",
+    "input": {
+      "resource": "12345",
+      "pipeline": "custom"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "partial",
+      "items": [
+        {
+          "id": "44",
+          "title": "Demo",
+          "pipeline": "custom",
+          "stage": "trial-X",
+          "stageTitle": "Trial",
+          "url": "https://app.hubspot.com/contacts/12345/record/0-3/44",
+          "followup": "unknown"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "partial"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "widget",
+    "expect": "deny",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "count": -1
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "widget",
+    "expect": "accept",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "count": 0
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "widget",
+    "expect": "accept",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "count": 100
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "widget",
+    "expect": "deny",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "count": 101
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "widget",
+    "expect": "deny",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "count": 0.5
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "widget",
+    "expect": "accept",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "login",
+      "items": [],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "login"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "widget",
+    "expect": "accept",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "partial",
+      "items": [
+        {
+          "count": 100
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "partial"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "widget",
+    "expect": "accept",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "unknown",
+      "items": [],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "unknown"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "widget",
+    "expect": "deny",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "count": 4,
+          "title": "hidden"
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "hubspot",
+    "operation": "due",
+    "caller": "widget",
+    "expect": "deny",
+    "input": {
+      "resource": "12345"
+    },
+    "output": {
+      "resource": "12345",
+      "source": "HubSpot",
+      "asOf": "2026-12-25T15:00:00Z",
+      "page": 1,
+      "status": "ok",
+      "items": [
+        {
+          "count": 4
+        },
+        {
+          "count": 1
+        }
+      ],
+      "summary": [
+        {
+          "resource": "12345",
+          "source": "HubSpot",
+          "asOf": "2026-12-25T15:00:00Z",
+          "page": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  }
+]

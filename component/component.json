@@ -1,16 +1,29 @@
 {
   "schemaVersion": 1,
   "id": "hubspot",
-  "name": "hubspot",
+  "name": "HubSpot",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Track HubSpot contacts, deals and follow-up activities.",
+  "minAidesVersion": "0.8.3",
+  "description": "Review HubSpot deals, follow-up gaps and tasks due in one portal.",
   "license": "MIT",
-  "skills": [
+  "keywords": [
+    "HubSpot",
+    "CRM",
+    "pipeline",
+    "deals",
+    "follow-up",
+    "tasks",
+    "客户关系",
+    "销售管道",
+    "商机",
+    "跟进",
+    "到期任务"
+  ],
+  "connectors": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "hubspot",
+      "name": "HubSpot CRM",
+      "entry": "connector/hubspot.json"
     }
   ]
 }
