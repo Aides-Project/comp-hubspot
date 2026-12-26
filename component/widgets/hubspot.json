@@ -1,0 +1,34 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.hubspot.name",
+  "accessibility": "@l10n:tile.access",
+  "target": "hubspot",
+  "emptyState": "@l10n:tile.empty",
+  "errorState": "@l10n:tile.error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string",
+        "format": "resource",
+        "minLength": 1,
+        "maxLength": 19,
+        "title": "@l10n:tile.portal",
+        "description": "@l10n:tile.portalHint"
+      }
+    },
+    "required": ["resource"],
+    "additionalProperties": false
+  },
+  "dataSources": [
+    {
+      "id": "due",
+      "operation": "due",
+      "input": { "resource": "$state.resource" }
+    }
+  ],
+  "layout": [
+    { "type": "text", "text": "@l10n:tile.coverage" },
+    { "type": "text", "text": "@l10n:tile.upgrade" }
+  ]
+}
