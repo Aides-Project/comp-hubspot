@@ -1,52 +1,71 @@
-# hubspot
+# HubSpot for Aides
+
+[简体中文](README.zh-Hans.md)
 
 ## Overview
 
-Track HubSpot contacts, deals and follow-up activities.
+Review deals that may need a follow-up before they close. The native page uses one HubSpot portal at a time. It can show the deal, related contacts, recent activity and open tasks without creating a task or sending a message.
+
+This local package has no live registration. You can use the Skill as a guide while your administrator checks whether a reviewed connection is available.
 
 ## Features
 
-The starter Skill edits one paragraph while keeping names, numbers and quoted text intact.
+- List sales pipelines and their stages, including custom stages. Filter deals by pipeline, owner ID, stage and expected close date.
+- Inspect a deal’s contacts, up to 12 recent activity types and times, and open tasks. Verify the IDs when names match. Open the original deal or contact in HubSpot after confirming the destination.
+- Review open deals expected to close this week. A suggestion requires a visible, empty next activity date and no open associated task. Missing access or incomplete evidence leaves the follow-up unknown.
+- Check how many pending tasks are due across the portal. The widget shows only the recent count, time and coverage for the selected portal.
 
 ## Getting started
 
-Enable **Edit prose** in a disposable Area and select it in Chat.
+1. Enable HubSpot in the intended Area. Connect through the workspace host and sign in to the intended HubSpot account. Check the portal and user before granting read access for native display. Enter the numeric portal ID, for example `12345`. Use separate connections for other accounts.
+2. Enable the queries you need. Start with pipelines, stages and deals. To check follow-ups, also allow activity, task and follow-up reads. Contact lookup and the portal-wide task count are separate choices.
+3. Open the page and request the pipeline list. Use the returned pipeline ID for stages and deal filters. Enter an owner ID rather than a login ID. Either leave both dates blank or provide both in `YYYY-MM-DD` format. The range includes both days and covers at most 366 days in UTC.
+4. Use a deal ID from the same portal and pipeline to inspect its associations. Check the result time and coverage. Request the next page if indicated, even after an empty filtered page. Each query supports up to five pages. Narrow the filters or check HubSpot directly if results remain incomplete.
+
+For a widget, choose the same connection and portal. First request the due count on the native page. The widget can reuse that result on the same device for at most 60 seconds with unchanged permission. After expiry, open the page, sign in if needed and request the count again. The count covers up to 100 verified tasks due by the query time. A partial count is a lower bound. An unavailable count is unknown.
 
 ## Examples
 
-Ask “Make this clearer” and provide a sample such as “The lab opens at 9 on Friday.”
+Ask “Which deals are expected to close this week and have no follow-up planned?” The Skill explains how to check in the native page. Keep customer records out of chat.
+
+Choose a pipeline and run the weekly review. It checks four deals per page before filtering, from Monday through Sunday in UTC. For a `review` row, verify the original deal and decide whether to follow up. For `unknown`, check activity and task access or verify the history in HubSpot. A missing activity does not establish that the customer has never been contacted.
 
 ## Requirements
 
-Use a compatible Aides build and a disposable workspace for development.
+Both client and workspace host need Aides 0.8.3 or later, presentation v4, the HubSpot adapter and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` capabilities. For live access you need network connectivity, an approved connection, an authorized HubSpot account and any required organization approval. [Tool availability](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools) depends on the subscription, portal and user. The component makes no purchases or plan changes.
+
+If sign-in is unavailable, ask the administrator to check registration and connector approval. For expired access, reconnect the same user and verify the portal and actions again. If offline, reconnect before retrying. Wait for a rate limit to clear. Restart at page one after a data conflict.
 
 ## Permissions
 
-The starter Skill requests no additional file, account or network access.
+Only an explicit page action can query the [HubSpot remote MCP server](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server). The host sends approved identifiers, filters and field selections under the signed-in user's permissions. It handles OAuth with PKCE through a reviewed relay. Never paste credentials into a form or chat.
+
+CRM results are for temporary native display only. The Skill cannot retrieve them. The widget does not query HubSpot. No activity bodies, background sync, model inputs, training, indexing, vector storage, exports or cross-customer reuse are enabled. The [HubSpot Developer Terms](https://legal.hubspot.com/hs-developer-terms) apply.
+
+Disable a query or remove a portal in the Area to stop local use. Disconnect the account and verify revocation in HubSpot. Ask an administrator to remove the connector there if necessary. Uninstalling this package leaves CRM records unchanged. When upgrading or reinstalling, recheck the portal, display permission and disabled actions.
 
 ## Development
 
-Check out [the tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26) at the pinned commit.
-Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in that checkout.
-Replace the starter Skill, tests and documentation before distribution.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in [the pinned tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26). Repeat with the reviewed candidate tools for service group negotiation. Keep the four workflow references pinned until compatible tools are publicly approved.
 
 ~~~sh
+node --test test/*.test.mjs
+node "$AIDES_COMPONENT_CLI" inspect
 node "$AIDES_COMPONENT_CLI" validate
+node "$AIDES_COMPONENT_CLI" locales
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
 node "$AIDES_COMPONENT_CLI" publication check
-node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
-node "$AIDES_COMPONENT_CLI" package
-node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
+node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
+node "$AIDES_COMPONENT_CLI" package component dist
+node "$AIDES_COMPONENT_CLI" verify dist/hubspot-1.0.0.zip dist/hubspot-1.0.0.zip.sha256
 ~~~
 
-Review GitHub About with `node "$AIDES_COMPONENT_CLI" publication about OWNER/comp-hubspot`.
-An authorized creator can append `--apply` to fill a blank description.
-Move user changes from Unreleased to the manifest version in [the changelog](CHANGELOG.md).
-Run `publication check --version X.Y.Z` before requesting a matching protected tag.
+See [connection and verification](CONNECTION.md) before isolated tests. A local ZIP grants no service access and has no publication status.
 
 ## Contributing
 
-Follow the [contribution guide](CONTRIBUTING.md) and use synthetic data.
+Use synthetic fixtures. Follow [the contribution guide](CONTRIBUTING.md) and update both languages, the tests and [changelog](CHANGELOG.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) covers the package. Access to CRM records remains subject to customer authorization.
