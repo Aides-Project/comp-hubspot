@@ -83,6 +83,19 @@ try {
   await change('join', membership)
   const entry = 'hubspot'
   const [installed] = (await catalog()).installations
+  const load = path => JSON.parse(readFileSync(new URL('../component/' + path, import.meta.url)))
+  assert.deepEqual(installed.languages, ['en', 'zh-Hans'])
+  for (const tag of installed.languages) {
+    const dict = load('locales/' + tag + '.json')
+    const delivered = installed.locales[tag]
+    for (const key of ['component.name', 'connector.hubspot.resourceHint', 'connector.hubspot.name',
+      'view.hubspot.name', 'skill.hubspot.name', 'widget.hubspot.name']) {
+      assert.equal(delivered[key], dict[key], tag + ' ' + key)
+    }
+    assert.ok(delivered['connector.hubspot.resourceHint'].includes('12345'))
+    assert.equal(delivered['page.intro'], undefined)
+    assert.equal(delivered['tile.coverage'], undefined)
+  }
   const operations = ['activities','contacts','deals','due','followup','pipelines','stages','tasks']
   const consent = installed.connectors.hubspot.purposeUses
   assert.deepEqual(Object.keys(consent).sort(), operations)
@@ -101,7 +114,41 @@ try {
   assert.equal(connector.kind, 'connector')
   assert.ok(!connector.connection)
   console.log({ id: entry, incompatible, unknownAccount, availability: auth.availability, displayOnly: operations.length })
+  const fixtures = JSON.parse(readFileSync(new URL('fixtures/contracts.json',import.meta.url)))
+  for (const kind of ['view', 'widget']) {
+    const widget = kind === 'widget'
+    const configuration = widget ? {resource:'12345'} : undefined
+    const content = load(kind + 's/hubspot.json')
+    await change('bind', { binding: { area, installation, kind, entry, enabled:true,
+      connector:connector.id, configuration } })
+    const active = await catalog()
+    const pageBinding = active.bindings.find(row => row.kind === kind)
+    const scope = { area, binding:pageBinding.id, version:pageBinding.version, presentationVersion:4 }
+    assert.deepEqual((await api('page', scope)).page, content)
+    const localized = active.installations[0]
+    const key = widget ? 'tile.coverage' : 'page.intro'
+    for (const tag of installed.languages) {
+      const dict = load('locales/' + tag + '.json')
+      assert.equal(localized.locales[tag][key], dict[key])
+    }
+    const requests = widget ? content.dataSources : content.actions
+    for (const {id, operation} of requests) {
+      const {input} = fixtures.find(c => c.operation === operation && c.caller === kind && c.expect === 'accept')
+      const denied = await api('invoke', { ...scope, source:id, operation, ...(widget ? {readOnly:true} : {}),
+        input, requestID:randomUUID(), timeZone:'UTC', locale:widget ? 'zh-Hans' : 'en' }, true)
+      assert.equal(denied, 403)
+    }
+    await change('remove', { binding:pageBinding.id })
+    const removed = await api('page', scope, true)
+    assert.equal(removed, 403)
+    const after = await catalog()
+    for (const lang of installed.languages) assert.equal(after.installations[0].locales[lang][key], undefined)
+    console.log({kind, languages:installed.languages, unconnectedDenied:requests.length, removed})
+  }
   await change('remove', { binding: connector.id })
+  await change('bind', { binding: {area,installation,kind:'skill',entry,enabled:true} })
+  assert.deepEqual((await catalog()).bindings.map(row => row.kind), ['skill'])
+  console.log({offlineSkill:true})
   await change('leave', membership)
   await change('uninstall', { installation })
   const final = await catalog()
