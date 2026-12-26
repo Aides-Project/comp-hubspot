@@ -93,3 +93,58 @@ test('All labels use the page dictionary and explain short-lived counts in both 
     assert.match(dict['page.intro'], /Aides/)
   }
 })
+
+const fixtures = JSON.parse(readFileSync(new URL('fixtures/contracts.json', import.meta.url)))
+  .filter(c => c.caller === 'view' && c.connector === 'hubspot' && c.expect === 'accept' && c.output)
+
+// The desktop consumes private targets before projecting display values. A
+// package never follows these strings. Check the synthetic contract records
+// against the portal and row identities used by the native handoff.
+test('Only deal and contact originals bind to a matching visible record', () => {
+  const checked = new Set()
+  for (const {operation, input, output} of fixtures) {
+    assert.equal(output.source, 'HubSpot')
+    assert.equal(output.resource, input.resource)
+    const { items, summary, ...header } = output
+    assert.deepEqual(summary, [header])
+    for (const row of items) {
+      if (!originals.has(operation)) {
+        assert.equal(row.url, undefined)
+        continue
+      }
+      checked.add(operation)
+      const kind = operation === 'contacts' ? '0-1' : '0-3'
+      assert.match(row.id, /^[1-9][0-9]{0,18}$/)
+      assert.equal(row.url, 'https://app.hubspot.com/contacts/' + input.resource + '/record/' + kind + '/' + row.id)
+      const columns = fields(operation, 'items')
+      assert.ok(columns.includes('id') && columns.includes('title') && columns.includes('url'))
+      assert.equal(fields(operation, 'summary').includes('url'), false)
+    }
+  }
+  assert.deepEqual(checked, originals)
+})
+
+test('A partial or empty page retains coverage and navigation without inventing a follow-up or count', () => {
+  function visible(action, result) {
+    return Object.fromEntries(results.filter(node => node.action === action).map(({itemsKey, fields}) =>
+      [itemsKey, result[itemsKey].map(row => Object.fromEntries(
+        fields.filter(key => key !== 'url' && Object.hasOwn(row, key)).map(key => [key, row[key]]))) ]))
+  }
+  const {output} = fixtures.find(c => c.operation === 'followup' && c.output.status === 'partial' &&
+    c.output.items.some(row => row.followup === 'unknown'))
+  const limited = visible('followup', output)
+  assert.equal(limited.items[0].followup, 'unknown')
+  assert.equal(limited.summary[0].status, 'partial')
+
+  const first = { ...output.summary[0], page:1, next:2, start:'2026-12-21', end:'2026-12-27' }
+  const empty = visible('followup', { items:[], summary:[first] })
+  assert.deepEqual(empty, { items:[], summary:[first] })
+
+  const {output: hidden} = fixtures.find(c => c.operation === 'due' && c.output.status === 'unknown')
+  assert.deepEqual(visible('due', hidden).items, [])
+  const {output: known} = fixtures.find(c => c.operation === 'due' && c.output.status === 'ok')
+  assert.deepEqual(visible('due', {...known, items:[{count:0}]}).items, [{count:0}])
+  const {output: contact} = fixtures.find(c => c.operation === 'contacts' && c.output.status === 'ok')
+  const peers = visible('contacts', {...contact,items:[{id:'53',title:'Alex'},{id:'54',title:'Alex'}]})
+  assert.deepEqual(peers.items, [{id:'53',title:'Alex'},{id:'54',title:'Alex'}])
+})
