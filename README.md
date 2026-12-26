@@ -19,28 +19,28 @@ This local package has no live registration. You can use the Skill as a guide wh
 
 1. Enable HubSpot in the intended Area. Connect through the workspace host and sign in to the intended HubSpot account. Check the portal and user before granting read access for native display. Enter the numeric portal ID, for example `12345`. Use separate connections for other accounts.
 2. Enable the queries you need. Start with pipelines, stages and deals. To check follow-ups, also allow activity, task and follow-up reads. Contact lookup and the portal-wide task count are separate choices.
-3. Open the page and request the pipeline list. Use the returned pipeline ID for stages and deal filters. Enter an owner ID rather than a login ID. Either leave both dates blank or provide both in `YYYY-MM-DD` format. The range includes both days and covers at most 366 days in UTC.
-4. Use a deal ID from the same portal and pipeline to inspect its associations. Check the result time and coverage. Request the next page if indicated, even after an empty filtered page. Each query supports up to five pages. Narrow the filters or check HubSpot directly if results remain incomplete.
+3. Open **HubSpot deals and tasks**, verify the portal and choose **Load pipelines**. Select a pipeline by ID. Use **Choose stage** if you need a stage filter. Enter an owner ID rather than a login ID. Either leave both dates blank or provide both in `YYYY-MM-DD` format. The range includes both days and covers at most 366 days in UTC. Choose **Show deals**.
+4. Select a deal by ID to inspect its associations. Verify the portal and browser account before opening an original. Check the result time and coverage. Request the next page if indicated, even after an empty filtered page. Each query supports up to five pages. Narrow the filters or check HubSpot directly if results remain incomplete.
 
-For a widget, choose the same connection and portal. First request the due count on the native page. The widget can reuse that result on the same device for at most 60 seconds with unchanged permission. After expiry, open the page, sign in if needed and request the count again. The count covers up to 100 verified tasks due by the query time. A partial count is a lower bound. An unavailable count is unknown.
+For a widget, choose the same connection and portal. Choose **Refresh tasks due** on the native page. Open the widget to return to that portal. The widget can reuse that result on the same device for at most 60 seconds with unchanged permission. After expiry, open the page, sign in if needed and request the count again. The count covers up to 100 verified tasks due by the query time. A partial count is a lower bound. An unavailable count is unknown.
 
 ## Examples
 
 Ask “Which deals are expected to close this week and have no follow-up planned?” The Skill explains how to check in the native page. Keep customer records out of chat.
 
-Choose a pipeline and run the weekly review. It checks four deals per page before filtering, from Monday through Sunday in UTC. For a `review` row, verify the original deal and decide whether to follow up. For `unknown`, check activity and task access or verify the history in HubSpot. A missing activity does not establish that the customer has never been contacted.
+Choose a pipeline and select **Review follow-up this week**. This uses the selected stage and owner and checks up to four deals per page before filtering, from Monday through Sunday in UTC. For a `review` row, verify the original deal and decide whether to follow up. For `unknown`, check activity and task access or verify the history in HubSpot. A missing activity does not establish that the customer has never been contacted.
 
 ## Requirements
 
 Both client and workspace host need Aides 0.8.3 or later, presentation v4, the HubSpot adapter and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` capabilities. For live access you need network connectivity, an approved connection, an authorized HubSpot account and any required organization approval. [Tool availability](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools) depends on the subscription, portal and user. The component makes no purchases or plan changes.
 
-If sign-in is unavailable, ask the administrator to check registration and connector approval. For expired access, reconnect the same user and verify the portal and actions again. If offline, reconnect before retrying. Wait for a rate limit to clear. Restart at page one after a data conflict.
+If the panel is missing, check permissions and update both the client and host. If sign-in is unavailable, ask the administrator to check registration and connector approval. For expired access, reconnect the same user and verify the portal and actions again. If offline, reconnect before retrying. Wait for a rate limit to clear. Restart at page one after a data conflict.
 
 ## Permissions
 
 Only an explicit page action can query the [HubSpot remote MCP server](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server). The host sends approved identifiers, filters and field selections under the signed-in user's permissions. It handles OAuth with PKCE through a reviewed relay. Never paste credentials into a form or chat.
 
-CRM results are for temporary native display only. The Skill cannot retrieve them. The widget does not query HubSpot. No activity bodies, background sync, model inputs, training, indexing, vector storage, exports or cross-customer reuse are enabled. The [HubSpot Developer Terms](https://legal.hubspot.com/hs-developer-terms) apply.
+The native page clears CRM results after 60 seconds. Run a new check if necessary. The Skill cannot retrieve them. The widget does not query HubSpot. No activity bodies, background sync, model inputs, training, indexing, vector storage, exports or cross-customer reuse are enabled. The [HubSpot Developer Terms](https://legal.hubspot.com/hs-developer-terms) apply.
 
 Disable a query or remove a portal in the Area to stop local use. Disconnect the account and verify revocation in HubSpot. Ask an administrator to remove the connector there if necessary. Uninstalling this package leaves CRM records unchanged. When upgrading or reinstalling, recheck the portal, display permission and disabled actions.
 
