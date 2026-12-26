@@ -13,10 +13,11 @@ The package has no OAuth credentials or permission to register a service. Local 
 
 ## Local verification
 
-Run the [development checks](README.md#development) with the reviewed candidate CLI. Inspect the ZIP with the same CLI and use an isolated debug AidesServer supporting the negotiated capabilities. The CLI uses a disposable home directory and a loopback port. No live account is needed.
+Run the [development checks](README.md#development) with the reviewed candidate CLI. Inspect the ZIP with the same CLI and use an isolated debug AidesServer supporting the negotiated capabilities. Set AIDES_DEBUG_SERVER to the absolute path of that debug executable. Both tests use a disposable home directory and a loopback port. No live account is needed.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect dist/hubspot-1.0.0.zip
+node test/isolated.mjs dist/hubspot-1.0.0.zip
 node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/hubspot-1.0.0.zip
 ~~~
 
