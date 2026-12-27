@@ -1,5 +1,21 @@
 {
   "presentationVersion": 4,
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": { "maxRows": 1 },
+      "medium": { "maxRows": 3 },
+      "large": { "maxRows": 6 }
+    },
+    "sample": {
+      "rows": [
+        { "title": "@l10n:tile.sample.due", "value": "@l10n:tile.sample.count" },
+        { "title": "@l10n:tile.sample.checked", "value": "@l10n:tile.sample.time" },
+        { "title": "@l10n:tile.sample.coverage", "value": "@l10n:tile.sample.complete" }
+      ]
+    }
+  },
   "title": "@l10n:widget.hubspot.name",
   "accessibility": "@l10n:tile.access",
   "target": "hubspot",

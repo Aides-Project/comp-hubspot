@@ -22,6 +22,8 @@
 3. 打开 **HubSpot 商机与任务**，核对门户，点**读取销售管道**，按 ID 选择管道。如需筛选阶段，点**选择阶段**。负责人使用 owner ID，请与登录用户 ID 区分。起止日期可以同时留空，或均按 `YYYY-MM-DD` 填写。日期按 UTC 计算，含首尾两日，最长 366 天。设置后点**查看商机**。
 4. 按 ID 选择商机，查看关联记录。打开原件前请核对门户及浏览器的登录账号。核对结果时间和完整性。即使筛选后本页为空，只要标有下一页，仍可翻页。每次查询最多五页。结果不全时缩小范围或回到 HubSpot 核对。
 
+在**编辑小组件**中可预览**HubSpot 到期任务**的小号（1×1）、中号（2×1，默认）和大号（2×2）布局。预览使用虚构的任务数，离线也能查看，不会读取门户数据。
+
 添加小组件时选择相同连接和门户。先在原生页面点**刷新到期任务数**。打开小组件可返回该门户。同一设备且授权未发生变化时，小组件最多可复用 60 秒内的结果。过期后打开页面，按需重新登录并再次查询。最多核实 100 条截至查询时已到期的任务。部分计数仅为下限，无法取数时不能按零处理。
 
 ## 示例 {#examples}
@@ -32,7 +34,7 @@
 
 ## 使用条件 {#requirements}
 
-客户端与工作区主机均需使用 Aides 0.8.6 或更高版本，支持原生展示第 4 版、HubSpot 适配器及 `service:1`、`ecosystemServices:2` 和 `serviceGroups:1`。真实查询需要联网、已审核的连接、获准的 HubSpot 账号和组织要求的安装审批。[可用工具](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools)取决于订阅、门户和用户权限。组件不购买服务或变更套餐。
+客户端与工作区主机均需使用 Aides 0.8.6 或更高版本，支持原生展示第 4 版、HubSpot 适配器及 `service:1`、`ecosystemServices:2`、`serviceGroups:1` 和 `widgetPresentation:1`。真实查询需要联网、已审核的连接、获准的 HubSpot 账号和组织要求的安装审批。[可用工具](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools)取决于订阅、门户和用户权限。组件不购买服务或变更套餐。
 
 若未显示面板，请检查权限，并更新客户端和工作区主机。无法登录时，请管理员核对注册和安装审批。授权过期后，重新连接同一用户并核对门户与操作。离线时先恢复网络，限流时等待提示的时间再查询。数据变化导致冲突时，从第一页重新开始。
 
@@ -46,7 +48,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)运行检查。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
+使用 Node.js 24.12 或更高版本。在[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)更新前，请使用支持 `connectors/` 和小组件展示协议第 1 版的同一套开发版 CLI 与 SDK 验证未发布的源码。将 AIDES_COMPONENT_CLI 设为该版本中 cli/index.mts 的绝对路径。按[英文开发步骤](README.md#development)运行检查。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2、serviceGroups v1 和 widgetPresentation v1。
 
 隔离验证前参阅[授权与验证](CONNECTION.md)。本地 ZIP 不授予服务权限，也不代表已发布。
 

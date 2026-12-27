@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import widget from '../component/widgets/hubspot.json' with { type: 'json' }
 import crm from '../component/connectors/hubspot.json' with { type: 'json' }
 import fixtures from './fixtures/contracts.json' with { type: 'json' }
+import en from '../component/locales/en.json' with { type: 'json' }
+import zh from '../component/locales/zh-Hans.json' with { type: 'json' }
 
 const [source] = widget.dataSources
 const due = crm.operations.find(op => op.id === source.operation)
@@ -12,7 +14,7 @@ test('Only the native card can show a result and its link returns to HubSpot', (
   // foreground receipt deadlines. It may only explain how to recover.
   assert.deepEqual(Object.keys(widget).sort(), [
     'accessibility', 'configuration', 'dataSources', 'emptyState', 'errorState',
-    'layout', 'presentationVersion', 'target', 'title'
+    'layout', 'presentationVersion', 'size', 'target', 'title', 'widgetPresentation'
   ])
   assert.equal(widget.presentationVersion, 4)
   assert.equal(widget.title, '@l10n:widget.hubspot.name')
@@ -23,6 +25,26 @@ test('Only the native card can show a result and its link returns to HubSpot', (
   ])
   for (const label of [widget.accessibility, widget.emptyState, widget.errorState]) {
     assert.match(label, /^@l10n:tile\.[a-zA-Z]+$/)
+  }
+})
+
+test('All sizes preview a static due count with localized time and coverage on wider cards', () => {
+  assert.equal(widget.size, 'medium')
+  const { version, variants, sample } = widget.widgetPresentation
+  assert.equal(version, 1)
+  assert.deepEqual(variants, {small:{maxRows:1}, medium:{maxRows:3}, large:{maxRows:6}})
+  for (const [locale, expected] of [
+    [en, [['Tasks due', '7'], ['Checked', '09:45 UTC'], ['Coverage', 'Complete']]],
+    [zh, [['到期任务', '7 项'], ['查询时间', '09:45 UTC'], ['数据范围', '完整']]]
+  ]) {
+    const rows = sample.rows.map(row => {
+      assert.deepEqual(Object.keys(row).sort(), ['title', 'value'])
+      return [row.title, row.value].map(ref => {
+        assert.match(ref, /^@l10n:tile\.sample\.[a-z]+$/)
+        return locale[ref.slice(6)]
+      })
+    })
+    assert.deepEqual(rows, expected)
   }
 })
 

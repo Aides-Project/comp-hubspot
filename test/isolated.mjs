@@ -19,7 +19,7 @@ const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
 assert.equal(manifest.id, 'hubspot')
-assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1 })
+assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1, widgetPresentation: 1 })
 
 const listener = createServer().listen(0, '127.0.0.1')
 await once(listener, 'listening')
@@ -84,6 +84,12 @@ try {
   const entry = 'hubspot'
   const [installed] = (await catalog()).installations
   const load = path => JSON.parse(readFileSync(new URL('../component/' + path, import.meta.url)))
+  const {size, widgetPresentation} = load('widgets/hubspot.json')
+  assert.deepEqual(installed.widgetTemplates?.hubspot, {size, widgetPresentation})
+  const oldCatalog = structuredClone(manageRequest('catalog', { area, localeCapability: 3 }, hostRequirements))
+  delete oldCatalog.hostCapabilities.widgetPresentation
+  const [oldClient] = (await call('components/manage', oldCatalog)).installations
+  assert.equal(oldClient.widgetTemplates, undefined)
   assert.deepEqual(installed.languages, ['en', 'zh-Hans'])
   for (const tag of installed.languages) {
     const dict = load('locales/' + tag + '.json')
@@ -93,6 +99,14 @@ try {
       assert.equal(delivered[key], dict[key], tag + ' ' + key)
     }
     assert.ok(delivered['connector.hubspot.resourceHint'].includes('12345'))
+    for (const row of widgetPresentation.sample.rows) {
+      for (const ref of Object.values(row)) {
+        const key = ref.slice(6)
+        assert.ok(dict[key])
+        assert.equal(delivered[key], dict[key])
+        assert.equal(oldClient.locales[tag][key], undefined)
+      }
+    }
     assert.equal(delivered['page.intro'], undefined)
     assert.equal(delivered['tile.coverage'], undefined)
   }
@@ -124,7 +138,9 @@ try {
     const active = await catalog()
     const pageBinding = active.bindings.find(row => row.kind === kind)
     const scope = { area, binding:pageBinding.id, version:pageBinding.version, presentationVersion:4 }
-    assert.deepEqual((await api('page', scope)).page, content)
+    const { widgetPresentation: preview, ...livePage } = content
+    assert.deepEqual(preview, widget ? widgetPresentation : undefined)
+    assert.deepEqual((await api('page', scope)).page, livePage)
     const localized = active.installations[0]
     const key = widget ? 'tile.coverage' : 'page.intro'
     for (const tag of installed.languages) {

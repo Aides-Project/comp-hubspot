@@ -22,7 +22,9 @@ Live registration is still pending. You can use the Skill as a guide while your 
 3. Open **HubSpot deals and tasks**, verify the portal and choose **Load pipelines**. Select a pipeline by ID. Use **Choose stage** if you need a stage filter. Enter an owner ID rather than a login ID. Either leave both dates blank or provide both in `YYYY-MM-DD` format. The range includes both days and covers at most 366 days in UTC. Choose **Show deals**.
 4. Select a deal by ID to inspect its associations. Verify the portal and browser account before opening an original. Check the result time and coverage. Request the next page if indicated, even after an empty filtered page. Each query supports up to five pages. Narrow the filters or check HubSpot directly if results remain incomplete.
 
-For a widget, choose the same connection and portal. Choose **Refresh tasks due** on the native page. Open the widget to return to that portal. The widget can reuse that result on the same device for at most 60 seconds with unchanged permission. After expiry, open the page, sign in if needed and request the count again. The count covers up to 100 verified tasks due by the query time. A partial count is a lower bound. An unavailable count is unknown.
+In **Edit widgets**, preview **HubSpot tasks due** in small (1×1), medium (2×1, default) or large (2×2). The preview uses a fictional task count and works offline. It never reads your portal.
+
+For the dashboard widget, choose the same connection and portal. Choose **Refresh tasks due** on the native page. Open the widget to return to that portal. The widget can reuse that result on the same device for at most 60 seconds with unchanged permission. After expiry, open the page, sign in if needed and request the count again. The count covers up to 100 verified tasks due by the query time. A partial count is a lower bound. An unavailable count is unknown.
 
 ## Examples
 
@@ -32,7 +34,7 @@ Choose a pipeline and select **Review follow-up this week**. This uses the selec
 
 ## Requirements
 
-Both client and workspace host need Aides 0.8.6 or later, presentation v4, the HubSpot adapter and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` capabilities. For live access you need network connectivity, an approved connection, an authorized HubSpot account and any required organization approval. [Tool availability](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools) depends on the subscription, portal and user. The component makes no purchases or plan changes.
+Both client and workspace host need Aides 0.8.6 or later, presentation v4, the HubSpot adapter and matching `service:1`, `ecosystemServices:2`, `serviceGroups:1` and `widgetPresentation:1` capabilities. For live access you need network connectivity, an approved connection, an authorized HubSpot account and any required organization approval. [Tool availability](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools) depends on the subscription, portal and user. The component makes no purchases or plan changes.
 
 If the panel is missing, check permissions and update both the client and host. If sign-in is unavailable, ask the administrator to check registration and connector approval. For expired access, reconnect the same user and verify the portal and actions again. If offline, reconnect before retrying. Wait for a rate limit to clear. Restart at page one after a data conflict.
 
@@ -46,7 +48,7 @@ Disable a query or remove a portal in the Area to stop local use. Disconnect the
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
+Use Node.js 24.12 or later. For this unreleased source, use a matching development CLI and SDK supporting `connectors/` and Widget presentation 1 until the [pinned tools](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020) support both. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in that checkout. Before installation, check that `inspect` lists service v1, ecosystemServices v2, serviceGroups v1 and widgetPresentation v1 under hostRequirements.
 
 ~~~sh
 node --test test/*.test.mjs

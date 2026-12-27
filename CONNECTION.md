@@ -13,7 +13,7 @@ The package has no OAuth credentials or permission to register a service. Local 
 
 ## Local verification
 
-Run the [development checks](README.md#development) with the pinned CLI. Inspect the ZIP with the same CLI and use an isolated debug AidesServer supporting the negotiated capabilities. Set AIDES_DEBUG_SERVER to the absolute path of that debug executable. Both tests use a disposable home directory and a loopback port. No live account is needed.
+Run the [development checks](README.md#development) with the CLI matching the source revision as described there. Inspect the ZIP with the same CLI and use an isolated debug AidesServer supporting the negotiated capabilities. Set AIDES_DEBUG_SERVER to the absolute path of that debug executable. Both tests use a disposable home directory and a loopback port. No live account is needed.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect dist/hubspot-1.0.0.zip
@@ -21,7 +21,7 @@ node test/isolated.mjs dist/hubspot-1.0.0.zip
 node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/hubspot-1.0.0.zip
 ~~~
 
-Check that the client and server both require service v1, ecosystemServices v2 and serviceGroups v1. Test English and Simplified Chinese page and widget previews in normal, empty, error and denied states. Contract fixtures exercise shape and caller restrictions. The host must separately check the connection, numeric IDs, record ownership, timestamps, authorization and expiry.
+Check that the client and server both require service v1, ecosystemServices v2, serviceGroups v1 and widgetPresentation v1. Test English and Simplified Chinese page and widget previews at all three sizes in normal, empty, error and denied states. Contract fixtures exercise shape and caller restrictions. The host must separately check the connection, numeric IDs, record ownership, timestamps, authorization and expiry.
 
 ## Disconnect and recovery
 

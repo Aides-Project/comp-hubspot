@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Preview the HubSpot tasks due widget offline in three sizes with a sample count, check time and coverage. No HubSpot request is made.
+
+### Upgrade
+
+- Update the client and workspace host to Aides 0.8.6 or later for the new connector directory and widget previews. Portal permissions and the 60-second limit on live results stay unchanged.
+
 ## 1.0.0
 
 ### Added
