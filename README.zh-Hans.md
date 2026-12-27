@@ -32,7 +32,7 @@
 
 ## 使用条件 {#requirements}
 
-客户端与工作区主机均需使用 Aides 0.8.3 或更高版本，支持原生展示第 4 版、HubSpot 适配器及 `service:1`、`ecosystemServices:2` 和 `serviceGroups:1`。真实查询需要联网、已审核的连接、获准的 HubSpot 账号和组织要求的安装审批。[可用工具](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools)取决于订阅、门户和用户权限。组件不购买服务或变更套餐。
+客户端与工作区主机均需使用 Aides 0.8.6 或更高版本，支持原生展示第 4 版、HubSpot 适配器及 `service:1`、`ecosystemServices:2` 和 `serviceGroups:1`。真实查询需要联网、已审核的连接、获准的 HubSpot 账号和组织要求的安装审批。[可用工具](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools)取决于订阅、门户和用户权限。组件不购买服务或变更套餐。
 
 若未显示面板，请检查权限，并更新客户端和工作区主机。无法登录时，请管理员核对注册和安装审批。授权过期后，重新连接同一用户并核对门户与操作。离线时先恢复网络，限流时等待提示的时间再查询。数据变化导致冲突时，从第一页重新开始。
 

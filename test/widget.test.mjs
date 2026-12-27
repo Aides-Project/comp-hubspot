@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import widget from '../component/widgets/hubspot.json' with { type: 'json' }
-import crm from '../component/connector/hubspot.json' with { type: 'json' }
+import crm from '../component/connectors/hubspot.json' with { type: 'json' }
 import fixtures from './fixtures/contracts.json' with { type: 'json' }
 
 const [source] = widget.dataSources

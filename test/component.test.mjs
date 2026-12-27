@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import manifest from '../component/component.json' with { type: 'json' }
-import connector from '../component/connector/hubspot.json' with { type: 'json' }
+import connector from '../component/connectors/hubspot.json' with { type: 'json' }
 import fixtures from './fixtures/contracts.json' with { type: 'json' }
 
 const projection = {
@@ -18,8 +18,8 @@ const projection = {
 test('One host-managed portal and a fixed official identity', () => {
   assert.equal(manifest.id, 'hubspot')
   assert.equal(manifest.schemaVersion, 1)
-  assert.equal(manifest.minAidesVersion, '0.8.3')
-  assert.deepEqual(manifest.connectors, [{id:'hubspot', name:'HubSpot CRM', entry:'connector/hubspot.json'}])
+  assert.equal(manifest.minAidesVersion, '0.8.6')
+  assert.deepEqual(manifest.connectors, [{id:'hubspot', name:'HubSpot CRM', entry:'connectors/hubspot.json'}])
   assert.deepEqual(Object.keys(connector).sort(), ['connections','operations','resources'])
   assert.deepEqual(connector.connections, [{id:'hubspot', origin:'https://mcp.hubspot.com'}])
   assert.deepEqual(connector.resources, [{id:'portal', type:'resource'}])

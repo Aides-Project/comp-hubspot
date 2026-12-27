@@ -32,7 +32,7 @@ Choose a pipeline and select **Review follow-up this week**. This uses the selec
 
 ## Requirements
 
-Both client and workspace host need Aides 0.8.3 or later, presentation v4, the HubSpot adapter and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` capabilities. For live access you need network connectivity, an approved connection, an authorized HubSpot account and any required organization approval. [Tool availability](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools) depends on the subscription, portal and user. The component makes no purchases or plan changes.
+Both client and workspace host need Aides 0.8.6 or later, presentation v4, the HubSpot adapter and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` capabilities. For live access you need network connectivity, an approved connection, an authorized HubSpot account and any required organization approval. [Tool availability](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/remote-mcp-server-tools) depends on the subscription, portal and user. The component makes no purchases or plan changes.
 
 If the panel is missing, check permissions and update both the client and host. If sign-in is unavailable, ask the administrator to check registration and connector approval. For expired access, reconnect the same user and verify the portal and actions again. If offline, reconnect before retrying. Wait for a rate limit to clear. Restart at page one after a data conflict.
 

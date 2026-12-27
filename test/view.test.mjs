@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { test } from 'node:test'
 import page from '../component/views/hubspot.json' with { type: 'json' }
-import connector from '../component/connector/hubspot.json' with { type: 'json' }
+import connector from '../component/connectors/hubspot.json' with { type: 'json' }
 
 const expected = {
   pipelines: 'resource',

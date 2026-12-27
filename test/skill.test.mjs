@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
 import manifest from '../component/component.json' with {type:'json'}
-import connector from '../component/connector/hubspot.json' with {type:'json'}
+import connector from '../component/connectors/hubspot.json' with {type:'json'}
 import fixtures from './fixtures/contracts.json' with {type:'json'}
 
 const read = path => readFileSync(new URL('../component/' + path, import.meta.url), 'utf8')
