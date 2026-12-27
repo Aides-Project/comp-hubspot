@@ -14,7 +14,8 @@ import { pathToFileURL } from 'node:url'
 const { AIDES_COMPONENT_CLI: cli, AIDES_DEBUG_SERVER: server } = process.env
 const zip = process.argv[2]
 assert(zip && isAbsolute(cli) && isAbsolute(server))
-const { manageRequest, checkInstallation } = await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
+const { manageRequest, checkInstallation, planWidgetPlacement, checkWidgetPlacement } =
+  await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
 const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args]))
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
@@ -135,9 +136,20 @@ try {
     const content = load(kind + 's/hubspot.json')
     await change('bind', { binding: { area, installation, kind, entry, enabled:true,
       connector:connector.id, configuration } })
-    const active = await catalog()
+    let active = await catalog()
     const pageBinding = active.bindings.find(row => row.kind === kind)
     const scope = { area, binding:pageBinding.id, version:pageBinding.version, presentationVersion:4 }
+    if (widget) {
+      const request = planWidgetPlacement(active, pageBinding, randomUUID().toUpperCase())
+      if (request) {
+        const hidden = await api('page', scope, true)
+        assert.equal(hidden, 403)
+        const receipt = await api('widgetLayout', request)
+        active = await catalog()
+        checkWidgetPlacement(active, request, receipt)
+        console.log({ hidden, placementVerified: true })
+      }
+    }
     const { widgetPresentation: preview, ...livePage } = content
     assert.deepEqual(preview, widget ? widgetPresentation : undefined)
     assert.deepEqual((await api('page', scope)).page, livePage)
